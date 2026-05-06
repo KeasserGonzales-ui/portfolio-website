@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Keasser Gonzales — Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+  :root {
+    --bg: #080c10;
+    --surface: #0e1520;
+    --card: #111927;
+    --border: #1e2d40;
+    --accent: #00d4ff;
+    --accent2: #7c3aed;
+    --accent3: #10b981;
+    --text: #e2eaf4;
+    --muted: #5a7190;
+    --glow: rgba(0,212,255,0.15);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  body::before {
+    content: '';
+    position: fixed; inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  body::after {
+    content: '';
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(8,12,16,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    text-shadow: 0 0 20px var(--accent);
+  }
+
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+
+  .nav-links a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    padding: 8rem 2rem 4rem;
+    text-align: center;
+    z-index: 1;
+  }
+
+  .hero-orb {
+    position: absolute;
+    width: 600px; height: 600px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,212,255,0.12) 0%, rgba(124,58,237,0.06) 50%, transparent 70%);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+    animation: pulse 6s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+    50% { transform: translate(-50%, -50%) scale(1.08); opacity: 1; }
+  }
+
+  .hero-tag {
+    font-size: 0.72rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    line-height: 1.0;
+    letter-spacing: -0.02em;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+
+  .hero h1 .name-accent {
+    color: var(--accent);
+    text-shadow: 0 0 40px rgba(0,212,255,0.5);
+  }
+
+  .hero-sub {
+    margin-top: 1.5rem;
+    font-size: 0.9rem;
+    color: var(--muted);
+    max-width: 480px;
+    line-height: 1.8;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-cta {
+    margin-top: 2.5rem;
+    display: flex; gap: 1rem; flex-wrap: wrap; justify-content: center;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    padding: 0.75rem 1.8rem;
+    border-radius: 4px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.78rem;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: all 0.2s;
+    cursor: pointer;
+    border: none;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+    font-weight: 500;
+  }
+
+  .btn-primary:hover { background: #33ddff; box-shadow: 0 0 24px rgba(0,212,255,0.4); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+  }
+
+  .btn-outline:hover { background: rgba(0,212,255,0.08); }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .status-bar {
+    display: flex; gap: 2.5rem; flex-wrap: wrap; justify-content: center;
+    margin-top: 4rem;
+    padding: 1.2rem 2rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: rgba(14,21,32,0.6);
+    backdrop-filter: blur(8px);
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .status-item { text-align: center; }
+
+  .status-val {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--accent);
+  }
+
+  .status-lbl {
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-top: 0.2rem;
+  }
+
+  section {
+    position: relative; z-index: 1;
+    padding: 6rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-header { margin-bottom: 3rem; }
+
+  .section-tag {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+    display: block;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+  }
+
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .skill-card {
+    background: var(--card);
+    padding: 1.8rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, var(--accent-card, var(--accent)), transparent);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .skill-card:hover { background: #141f2e; }
+  .skill-card:hover::before { opacity: 1; }
+
+  .skill-card-header {
+    display: flex; align-items: center; gap: 0.75rem;
+    margin-bottom: 1.2rem;
+  }
+
+  .skill-icon {
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+  }
+
+  .skill-card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+  }
+
+  .skill-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; }
+
+  .tag {
+    font-size: 0.68rem;
+    padding: 0.3rem 0.65rem;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    transition: all 0.2s;
+    letter-spacing: 0.04em;
+  }
+
+  .skill-card:hover .tag { border-color: rgba(0,212,255,0.2); color: var(--text); }
+
+  .c-blue  { --accent-card: #00d4ff; background: rgba(0,212,255,0.08); }
+  .c-purple{ --accent-card: #7c3aed; background: rgba(124,58,237,0.08); }
+  .c-green { --accent-card: #10b981; background: rgba(16,185,129,0.08); }
+  .c-orange{ --accent-card: #f59e0b; background: rgba(245,158,11,0.08); }
+  .c-pink  { --accent-card: #ec4899; background: rgba(236,72,153,0.08); }
+  .c-cyan  { --accent-card: #06b6d4; background: rgba(6,182,212,0.08); }
+
+  .marquee-wrap {
+    overflow: hidden;
+    margin: 3rem 0;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 1rem 0;
+    position: relative; z-index: 1;
+  }
+
+  .marquee-track {
+    display: flex; gap: 3rem;
+    animation: marquee 22s linear infinite;
+    width: max-content;
+  }
+
+  .marquee-item {
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: flex; align-items: center; gap: 0.6rem;
+    white-space: nowrap;
+  }
+
+  .marquee-item span { color: var(--accent); }
+
+  @keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+
+  /* PROJECTS */
+  .project-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    overflow: hidden;
+    transition: all 0.3s;
+  }
+
+  .project-card:hover {
+    transform: translateY(-6px);
+    border-color: rgba(0,212,255,0.35);
+    box-shadow: 0 0 35px rgba(0,212,255,0.12);
+  }
+
+  .project-image {
+    height: 210px;
+    background: #071019;
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+    cursor: pointer;
+  }
+
+  .project-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s;
+  }
+
+  .project-card:hover .project-image img { transform: scale(1.06); }
+
+  .project-content { padding: 1.5rem; }
+
+  .project-content h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 0.8rem;
+  }
+
+  .project-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
+  }
+
+  .project-tags span {
+    font-size: 0.65rem;
+    padding: 0.3rem 0.6rem;
+    border-radius: 4px;
+    border: 1px solid rgba(0,212,255,0.18);
+    color: #9ec5e8;
+    background: rgba(0,212,255,0.04);
+  }
+
+  .project-content p {
+    color: #9fb7d2;
+    font-size: 0.78rem;
+    line-height: 1.8;
+  }
+
+  .project-actions {
+    margin-top: 1.2rem;
+    display: flex;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+  }
+
+  .project-actions .btn {
+    padding: 0.65rem 1rem;
+    font-size: 0.65rem;
+  }
+
+  /* CONTACT - ORIGINAL DESIGN RETAINED */
+  .contact-section {
+    max-width: 900px; margin: 0 auto;
+    padding: 6rem 2rem;
+    position: relative; z-index: 1;
+    text-align: center;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .contact-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem 1.5rem;
+    text-decoration: none;
+    color: var(--text);
+    transition: all 0.3s;
+    display: flex; flex-direction: column; align-items: center; gap: 1rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact-card::after {
+    content: '';
+    position: absolute; inset: 0;
+    border-radius: 12px;
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .contact-card.gmail::after { background: radial-gradient(circle at bottom, rgba(234,67,53,0.12), transparent 70%); }
+  .contact-card.viber::after { background: radial-gradient(circle at bottom, rgba(115,75,209,0.12), transparent 70%); }
+  .contact-card.facebook::after { background: radial-gradient(circle at bottom, rgba(24,119,242,0.12), transparent 70%); }
+  .contact-card:hover::after { opacity: 1; }
+  .contact-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.12); }
+
+  .contact-logo {
+    width: 56px; height: 56px;
+    border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative; z-index: 1;
+  }
+
+  .contact-logo svg { width: 32px; height: 32px; }
+
+  .contact-label {
+    font-size: 0.65rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    position: relative; z-index: 1;
+  }
+
+  .contact-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    word-break: break-all;
+    position: relative; z-index: 1;
+  }
+
+  .image-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    z-index: 999;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+
+  .image-modal.active { display: flex; }
+
+  .image-modal img {
+    max-width: 95vw;
+    max-height: 84vh;
+    border-radius: 12px;
+    border: 1px solid rgba(0,212,255,0.35);
+    box-shadow: 0 0 40px rgba(0,212,255,0.18);
+    background: #071019;
+  }
+
+  .close-modal {
+    position: fixed;
+    top: 20px;
+    right: 24px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    z-index: 1000;
+  }
+
+  footer {
+    text-align: center;
+    padding: 2rem;
+    font-size: 0.7rem;
+    color: var(--muted);
+    border-top: 1px solid var(--border);
+    position: relative; z-index: 1;
+    letter-spacing: 0.08em;
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.7s, transform 0.7s;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    .skill-grid { grid-template-columns: 1fr; }
+    .status-bar { gap: 1.5rem; }
+    .project-grid { grid-template-columns: 1fr; }
+    .project-image { height: 205px; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">KG<span style="color:var(--muted);">.dev</span></div>
+  <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#tools">Tools</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<div class="hero">
+  <div class="hero-orb"></div>
+  <p class="hero-tag">⚡ Full-Stack Developer &amp; Backend Architect</p>
+  <h1>
+    <span class="name-accent">Keasser</span><br/>Gonzales
+  </h1>
+  <p class="hero-sub">
+    Building secure, scalable web systems — from REST APIs to automated backend pipelines — with clean architecture and real-world results.
+  </p>
+  <div class="hero-cta">
+    <a href="#skills" class="btn btn-primary">Explore Skills</a>
+    <a href="#contact" class="btn btn-outline">Get In Touch</a>
+  </div>
+  <div class="status-bar">
+    <div class="status-item">
+      <div class="status-val">10+</div>
+      <div class="status-lbl">Technologies</div>
+    </div>
+    <div class="status-item">
+      <div class="status-val">JWT</div>
+      <div class="status-lbl">Auth Expert</div>
+    </div>
+    <div class="status-item">
+      <div class="status-val">RBAC</div>
+      <div class="status-lbl">Security Model</div>
+    </div>
+    <div class="status-item">
+      <div class="status-val">Node</div>
+      <div class="status-lbl">Backend Core</div>
+    </div>
+    <div class="status-item">
+      <div class="status-val">PH</div>
+      <div class="status-lbl">Based In</div>
+    </div>
+  </div>
+</div>
+
+<div class="marquee-wrap" id="tools">
+  <div class="marquee-track" id="marquee"></div>
+</div>
+
+<section id="skills">
+  <div class="section-header reveal">
+    <span class="section-tag">// 01 — Expertise</span>
+    <h2 class="section-title">Skills &amp; Knowledge</h2>
+  </div>
+
+  <div class="skill-grid reveal">
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon c-blue" style="color:#00d4ff;">🚀</div>
+        <div class="skill-card-title">Core Development</div>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">HTML5</span>
+        <span class="tag">CSS3</span>
+        <span class="tag">JavaScript ES6+</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">Express.js</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon c-green" style="color:#10b981;">🗄️</div>
+        <div class="skill-card-title">Database</div>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">MySQL</span>
+        <span class="tag">phpMyAdmin</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon c-purple" style="color:#7c3aed;">🔐</div>
+        <div class="skill-card-title">Auth &amp; Security</div>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">JWT</span>
+        <span class="tag">bcrypt</span>
+        <span class="tag">RBAC</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon c-orange" style="color:#f59e0b;">📁</div>
+        <div class="skill-card-title">File Management</div>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">Multer</span>
+        <span class="tag">File Upload</span>
+        <span class="tag">File Download</span>
+        <span class="tag">Permission Control</span>
+        <span class="tag">Multi-file Upload</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon c-cyan" style="color:#06b6d4;">⚙️</div>
+        <div class="skill-card-title">Automation &amp; Backend</div>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">node-cron</span>
+        <span class="tag">Background Processing</span>
+        <span class="tag">Activity Logging</span>
+        <span class="tag">Auto File Management</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon c-blue" style="color:#00d4ff;">🖥️</div>
+        <div class="skill-card-title">Dev Tools</div>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">VS Code</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">Thunder Client</span>
+        <span class="tag">XAMPP</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon c-green" style="color:#10b981;">🐧</div>
+        <div class="skill-card-title">Dev Environment</div>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">WSL</span>
+        <span class="tag">Ubuntu</span>
+        <span class="tag">Docker</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon c-pink" style="color:#ec4899;">🎨</div>
+        <div class="skill-card-title">UI/UX &amp; Frontend</div>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">Responsive Design</span>
+        <span class="tag">Glassmorphism</span>
+        <span class="tag">Dashboard UI</span>
+        <span class="tag">Interactive Forms</span>
+        <span class="tag">Animations</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon c-orange" style="color:#f59e0b;">🧪</div>
+        <div class="skill-card-title">Testing &amp; Debugging</div>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">API Testing</span>
+        <span class="tag">Error Debugging</span>
+        <span class="tag">Server Monitoring</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-header">
+        <div class="skill-icon c-purple" style="color:#7c3aed;">🧠</div>
+        <div class="skill-card-title">Other Skills</div>
+      </div>
+      <div class="skill-tags">
+        <span class="tag">System Development</span>
+        <span class="tag">Problem Solving</span>
+        <span class="tag">Backend Architecture</span>
+        <span class="tag">Real-world Projects</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="section-header reveal">
+    <span class="section-tag">// 02 — Project Showcase</span>
+    <h2 class="section-title">Featured Projects</h2>
+  </div>
+
+  <div class="project-grid reveal">
+    <div class="project-card">
+      <div class="project-image" onclick="openImage('drive-panel.png')">
+        <img src="drive-panel.png" alt="Mini Drive Dashboard">
+      </div>
+      <div class="project-content">
+        <h3>Mini Drive Panel</h3>
+        <div class="project-tags">
+          <span>Node.js</span>
+          <span>Express.js</span>
+          <span>MySQL</span>
+          <span>JWT</span>
+          <span>Multer</span>
+        </div>
+        <p>
+          Secure file management dashboard with upload, download, file visibility,
+          and role-based access control.
+        </p>
+        <div class="project-actions">
+          <button class="btn btn-primary" onclick="openImage('drive-panel.png')">View Image</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-image" onclick="openImage('admin-files.png')">
+        <img src="admin-files.png" alt="Admin Files Panel">
+      </div>
+      <div class="project-content">
+        <h3>Admin Files Panel</h3>
+        <div class="project-tags">
+          <span>Admin Panel</span>
+          <span>RBAC</span>
+          <span>File Delete</span>
+          <span>Ownership</span>
+        </div>
+        <p>
+          Superadmin file management area for viewing uploaded files, ownership,
+          and controlled delete actions.
+        </p>
+        <div class="project-actions">
+          <button class="btn btn-primary" onclick="openImage('admin-files.png')">View Image</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-image" onclick="openImage('admin-users.png')">
+        <img src="admin-users.png" alt="Admin Users Panel">
+      </div>
+      <div class="project-content">
+        <h3>Admin Users Panel</h3>
+        <div class="project-tags">
+          <span>CRUD</span>
+          <span>Users</span>
+          <span>Search</span>
+          <span>Roles</span>
+        </div>
+        <p>
+          User management module with account listing, role assignment,
+          search functionality, and admin-controlled actions.
+        </p>
+        <div class="project-actions">
+          <button class="btn btn-primary" onclick="openImage('admin-users.png')">View Image</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-image" onclick="openImage('login.png')">
+        <img src="login.png" alt="Login Page">
+      </div>
+      <div class="project-content">
+        <h3>Login Authentication</h3>
+        <div class="project-tags">
+          <span>Login</span>
+          <span>JWT</span>
+          <span>bcrypt</span>
+          <span>Protected Route</span>
+        </div>
+        <p>
+          Login page connected to backend authentication with secure password
+          handling and role-based redirects.
+        </p>
+        <div class="project-actions">
+          <button class="btn btn-primary" onclick="openImage('login.png')">View Image</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="project-card">
+      <div class="project-image" onclick="openImage('index.png')">
+        <img src="index.png" alt="Portfolio Page">
+      </div>
+      <div class="project-content">
+        <h3>Portfolio Website</h3>
+        <div class="project-tags">
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>Responsive</span>
+          <span>GitHub</span>
+        </div>
+        <p>
+          Personal developer portfolio with skills, tools, contact details,
+          and project showcase for professional presentation.
+        </p>
+        <div class="project-actions">
+          <button class="btn btn-primary" onclick="openImage('index.png')">View Image</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="contact-section" id="contact">
+  <div class="reveal">
+    <span class="section-tag" style="display:block;margin-bottom:.5rem;">// 03 — Reach Out</span>
+    <h2 class="section-title">Get In Touch</h2>
+    <p style="color:var(--muted);margin-top:1rem;font-size:0.85rem;line-height:1.8;">
+      Open to collaborations, freelance work, and new opportunities.
+    </p>
+  </div>
+
+  <div class="contact-grid reveal">
+    <a class="contact-card gmail" href="mailto:Gonzaleskeasser@gmail.com">
+      <div class="contact-logo" style="background:#fce8e6;">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 5.457v13.909c0 .904-.732 1.636-1.636 1.636h-3.819V11.73L12 16.64l-6.545-4.91v9.273H1.636A1.636 1.636 0 0 1 0 19.366V5.457c0-2.023 2.309-3.178 3.927-1.964L5.455 4.64 12 9.548l6.545-4.91 1.528-1.145C21.69 2.28 24 3.434 24 5.457z" fill="#EA4335"/>
+        </svg>
+      </div>
+      <div class="contact-label">Email — Gmail</div>
+      <div class="contact-value">Gonzaleskeasser@gmail.com</div>
+    </a>
+
+    <a class="contact-card viber" href="viber://chat?number=%2B639128740782">
+      <div class="contact-logo" style="background:#f3eeff;">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M11.398.002C8.275.068 1.818.625.36 6.978c-.518 2.239-.51 4.241-.029 6.118.966 3.861 4.157 6.115 7.3 6.51v2.434c0 .289.338.443.54.234l2.363-2.52c.148-.158.392-.148.534.02 1.433 1.59 2.912 3.22 2.912 3.22.162.18.465.103.527-.134C17.14 15.7 18.3 11.547 18.3 11.547c.63-2.71.317-5.842-1.487-7.974C15.14 1.3 13.255-.04 11.398.002zm.092 1.906c1.513-.032 3.057.983 4.155 2.3 1.49 1.805 1.777 4.52 1.222 6.917-.496 2.13-1.25 4.896-2.05 7.252l-2.285-2.54a.98.98 0 0 0-1.468-.006L9.6 17.38c0-.66-.001-1.316 0-1.977 3.62-.397 6.204-2.89 6.607-6.33.053-.454-.625-.547-.68-.094-.352 2.986-2.558 5.032-5.927 5.363-.48.047-.963.06-1.446.032-2.682-.15-5.014-2.062-5.844-5.312-.428-1.687-.433-3.427.02-5.452C3.388 1.696 8.39 1.98 11.49 1.908zm-.565 2.86c-.447-.002-.893.04-1.33.14C7.84 5.285 6.4 6.867 6.23 9.195c-.08 1.097.16 2.16.63 3.003.56 1.01 1.44 1.7 2.44 1.99.31.088.63.14.96.148v1.4c0 .29.35.44.55.23l1.58-1.692c.46-.078.91-.23 1.32-.46 1.35-.76 2.18-2.16 2.24-3.79.06-1.44-.43-2.86-1.39-3.83-.85-.86-1.98-1.33-3.13-1.33zm.014 1.477c.804 0 1.607.31 2.2.93.702.74 1.07 1.81 1.025 2.91-.05 1.19-.68 2.24-1.67 2.8a3.4 3.4 0 0 1-1.025.383c-.184.032-.37.046-.552.042v-.768c0-.27-.33-.42-.52-.22L9.73 13.72v-.74a3.55 3.55 0 0 1-.82-.17c-.75-.22-1.39-.74-1.8-1.48-.38-.69-.56-1.55-.5-2.44.142-1.9 1.282-3.11 2.817-3.46.39-.092.79-.133 1.18-.133zm-.44 1.625c-.218 0-.39.176-.39.39v.41h-.348a.39.39 0 0 0-.39.39c0 .218.174.39.39.39h.35v.94h-.35a.39.39 0 0 0-.39.39c0 .218.174.39.39.39h.4c.117.32.38.572.7.68.22.075.46.073.68-.002v.01c.214-.073.39-.25.39-.47 0-.218-.175-.39-.39-.39a.32.32 0 0 1-.316-.32v-.35c.19-.04.366-.123.52-.238.22-.165.37-.405.42-.672h.33c.216 0 .39-.174.39-.39a.39.39 0 0 0-.39-.39h-.31v-.94h.31a.39.39 0 0 0 .39-.39.39.39 0 0 0-.39-.39h-.31v-.41a.39.39 0 0 0-.39-.39h-.056z" fill="#7360F2"/>
+        </svg>
+      </div>
+      <div class="contact-label">Viber — Mobile</div>
+      <div class="contact-value">+63 912 874 0782</div>
+    </a>
+
+    <a class="contact-card facebook" href="https://www.facebook.com/KDAbelletaGonzales" target="_blank" rel="noopener">
+      <div class="contact-logo" style="background:#e7f0fd;">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" fill="#1877F2"/>
+        </svg>
+      </div>
+      <div class="contact-label">Facebook — Social</div>
+      <div class="contact-value">KDAbelletaGonzales</div>
+    </a>
+  </div>
+</div>
+
+<div class="image-modal" id="imageModal">
+  <button class="close-modal" onclick="closeImage()">X</button>
+  <img id="modalImage" src="" alt="Project Preview">
+</div>
+
+<footer>
+  <p>© 2025 Keasser Gonzales &nbsp;·&nbsp; Built with passion &amp; raw code &nbsp;·&nbsp; Philippines 🇵🇭</p>
+</footer>
+
+<script>
+  const tools = [
+    'HTML5', 'CSS3', 'JavaScript', 'Node.js', 'Express.js',
+    'MySQL', 'JWT', 'bcrypt', 'RBAC', 'Multer',
+    'node-cron', 'Docker', 'Ubuntu', 'WSL', 'GitHub',
+    'VS Code', 'XAMPP', 'Thunder Client', 'phpMyAdmin', 'REST APIs'
+  ];
+
+  const track = document.getElementById('marquee');
+  const doubled = [...tools, ...tools];
+
+  doubled.forEach(t => {
+    const el = document.createElement('div');
+    el.className = 'marquee-item';
+    el.innerHTML = `<span>◆</span> ${t}`;
+    track.appendChild(el);
+  });
+
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  function openImage(src) {
+    const modal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+
+    modalImage.src = src;
+    modal.classList.add('active');
+  }
+
+  function closeImage() {
+    const modal = document.getElementById('imageModal');
+    const modalImage = document.getElementById('modalImage');
+
+    modal.classList.remove('active');
+    modalImage.src = '';
+  }
+
+  document.getElementById('imageModal').addEventListener('click', function(e) {
+    if (e.target.id === 'imageModal') {
+      closeImage();
+    }
+  });
+</script>
+</body>
+</html>
